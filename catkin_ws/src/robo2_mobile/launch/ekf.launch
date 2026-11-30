@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- A) Add your yaw_init argument -->
+  <arg name="use_sim_time" default="true"/>
+  <arg name="yaw_init"   default="1.575"/>  <!-- 11 mod π ≈ 1.575 -->
+
+  <!-- 1) Gazebo + RViz world (pass yaw_init through) -->
+  <include file="$(find mymobibot_gazebo)/launch/mymobibot_world_loc.launch">
+    <arg name="use_sim_time" value="$(arg use_sim_time)"/>
+    <arg name="yaw_init"     value="$(arg yaw_init)"/> 
+  </include>
+
+  <!-- 2) Random-walker node -->
+  <include file="$(find robo2_mobile)/launch/random_walk.launch"/>
+
+  <!-- 3) Republish simulator odom under “odom” frame -->
+  <node pkg="robo2_mobile" type="true_odom_repub" name="true_odom_repub" output="screen"/>
+
+  <!-- 4) EKF node: remove the redundant __name arg, and pass yaw_init -->
+  <node pkg="robo2_mobile"
+        type="ekf_localization.py"
+        name="ekf_localizer"
+        output="screen">
+    <param name="use_sim_time" value="$(arg use_sim_time)"/>
+    <param name="yaw_init"     value="$(arg yaw_init)"/>
+  </node>
+
+  <!-- 5) Bag recorder: record the correct topics -->
+  <node pkg="rosbag" type="record" name="bag_recorder" output="screen"
+        args="-O /media/giorgos/Windows/localization_run 
+              /odom           
+              /ekf_odom       
+              /imu 
+              /sensor/sonar_F  
+              /sensor/sonar_FL 
+              /sensor/sonar_FR 
+              /sensor/sonar_L  
+              /sensor/sonar_R"/>
+  
+  <!-- 6) Publish all fixed URDF joints as TF -->
+  <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher_ekf" output="screen">
+    <param name="use_sim_time" value="$(arg use_sim_time)"/>
+  </node>
+
+  <!-- 7) RViz -->
+  <node pkg="rviz" type="rviz" name="rviz"
+        args="-d $(find robo2_mobile)/rviz/ekf.rviz"
+        output="screen"/>
+
+</launch>
+
