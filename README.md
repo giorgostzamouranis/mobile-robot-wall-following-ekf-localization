@@ -1,6 +1,6 @@
 # Mobile Robot: Wall Following & EKF Localization (ROS + Gazebo)
 
-Semester project for the *Robotics II* course (Ρομποτική ΙΙ, 8th semester) at the School of Electrical and Computer Engineering, National Technical University of Athens (NTUA). Team 33.
+Semester project for the *Robotics II* course (Ρομποτική ΙΙ: Ευφυή Ρομποτικά Συστήματα, 8th semester, 2024–2025) at the School of Electrical and Computer Engineering, National Technical University of Athens (NTUA). Team 33.
 
 A differential-drive mobile robot (`mymobibot`), equipped with **5 sonars** (front, front-left, front-right, left, right) and an **IMU**, is simulated in **Gazebo** and controlled through **ROS**. The project has two parts:
 
@@ -93,4 +93,7 @@ Full theory, controller and filter design, and results (in Greek): [Part A](docs
 ## Credits
 
 - The `mymobibot` robot model and simulation package is provided by the course ([oikonpar/mymobibot](https://github.com/oikonpar/mymobibot)).
-- Developed by Team 33, including Georgios Tzamouranis (03121141).
+- Developed by Team 33:
+  - Georgios Tzamouranis (03121141)
+  - Nikolaos Katsaidonis (03121868)
+  - Kyriakos Katsiadramis (03121132)
